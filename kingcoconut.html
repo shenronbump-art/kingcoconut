@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Coconut - Premium Coconut Exporters</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap');
+        
+        :root {
+            --primary-green: #2E8B57;
+            --accent-gold: #DAA520;
+            --dark: #1A3C34;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(rgba(26, 60, 52, 0.9), rgba(26, 60, 52, 0.9)), url('https://source.unsplash.com/random/1600x900/?coconut-palm') center/cover no-repeat;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(26, 60, 52, 0.7), rgba(26, 60, 52, 0.7)), url('https://source.unsplash.com/random/1600x900/?coconut') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-button {
+            background: var(--accent-gold);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(218, 165, 32, 0.4);
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+        
+        .about {
+            background: #f8f9fa;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .products {
+            background: white;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            border: 1px solid #eee;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .rates {
+            background: linear-gradient(135deg, var(--primary-green), #1A3C34);
+            color: white;
+        }
+        
+        .rates-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .rates-table th, .rates-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .rates-table th {
+            background: rgba(0,0,0,0.2);
+        }
+        
+        .contact {
+            background: #f8f9fa;
+        }
+        
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">King Coconut</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#rates">Live Rates</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>King Coconut</h1>
+            <p>Premium Coconut Exporters | Fresh from Sri Lanka's Finest Plantations</p>
+            <a href="#contact" class="cta-button">Get a Quote Today</a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <div class="about-grid">
+                <div>
+                    <img src="https://source.unsplash.com/random/600x400/?coconut-farm" alt="Coconut Plantation" style="width:100%; border-radius:15px;">
+                </div>
+                <div>
+                    <h3>Excellence in Coconut Export Since 2015</h3>
+                    <p>King Coconut is a leading exporter of high-quality coconuts and coconut products. We source directly from sustainable plantations in Sri Lanka, ensuring freshness and premium quality for our global clients.</p>
+                    <ul style="margin-top:1.5rem; line-height:2;">
+                        <li>✅ Certified organic & conventional coconuts</li>
+                        <li>✅ Global shipping to 40+ countries</li>
+                        <li>✅ HACCP, ISO & GMP certified</li>
+                        <li>✅ Competitive wholesale pricing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2>Our Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://source.unsplash.com/random/400x300/?green-coconut" alt="Young Green Coconuts">
+                    <div class="product-info">
+                        <h3>Young Green Coconuts</h3>
+                        <p>Premium drinking coconuts with sweet water. Perfect for beverage industry.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://source.unsplash.com/random/400x300/?mature-coconut" alt="Mature Coconuts">
+                    <div class="product-info">
+                        <h3>Mature Coconuts</h3>
+                        <p>High oil content coconuts for desiccated coconut and copra production.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://source.unsplash.com/random/400x300/?coconut-oil" alt="Coconut Oil">
+                    <div class="product-info">
+                        <h3>Virgin Coconut Oil</h3>
+                        <p>Cold-pressed, unrefined virgin coconut oil for food and cosmetic use.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Rates -->
+    <section id="rates" class="rates">
+        <div class="container">
+            <h2 style="color:white;">Today's Live Rates (July 14, 2026)</h2>
+            <p style="text-align:center; opacity:0.9;">All prices in USD per metric ton • FOB Colombo Port</p>
+            
+            <table class="rates-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Grade</th>
+                        <th>Price (USD/MT)</th>
+                        <th>Change</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Young Green Coconuts</td>
+                        <td>Premium</td>
+                        <td>$1,250</td>
+                        <td style="color:#90EE90;">+2.3%</td>
+                    </tr>
+                    <tr>
+                        <td>Mature Coconuts</td>
+                        <td>Standard</td>
+                        <td>$850</td>
+                        <td style="color:#90EE90;">+1.1%</td>
+                    </tr>
+                    <tr>
+                        <td>Desiccated Coconut</td>
+                        <td>Fine Grade</td>
+                        <td>$2,150</td>
+                        <td style="color:#ff9999;">-0.8%</td>
+                    </tr>
+                    <tr>
+                        <td>Virgin Coconut Oil</td>
+                        <td>Organic</td>
+                        <td>$4,800</td>
+                        <td style="color:#90EE90;">+3.5%</td>
+                    </tr>
+                    <tr>
+                        <td>Coconut Water Concentrate</td>
+                        <td>Standard</td>
+                        <td>$3,200</td>
+                        <td style="color:#90EE90;">+0.5%</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p style="text-align:center; margin-top:2rem; opacity:0.85;">
+                <strong>Note:</strong> Prices are indicative and subject to change based on market conditions and order volume. Contact us for real-time quotes.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <form action="#" onsubmit="alert('Thank you! Your inquiry has been received.'); return false;">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Business Email" required>
+                <input type="tel" placeholder="Phone / WhatsApp">
+                <textarea rows="5" placeholder="Tell us about your requirements (quantity, destination port, etc.)" required></textarea>
+                <button type="submit" class="cta-button" style="width:100%; background:var(--primary-green); color:white;">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 King Coconut Exports. All Rights Reserved.</p>
+            <p style="margin-top:0.5rem;">Colombo, Sri Lanka | <a href="mailto:export@kingcoconut.com" style="color:var(--accent-gold);">export@kingcoconut.com</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Fake live rate update every 30 seconds
+        setInterval(() => {
+            const changes = document.querySelectorAll('.rates-table td:last-child');
+            changes.forEach(change => {
+                if (Math.random() > 0.5) {
+                    change.style.color = '#90EE90';
+                    change.textContent = '+' + (Math.random()*3).toFixed(1) + '%';
+                }
+            });
+        }, 30000);
+    </script>
+</body>
+</html>
